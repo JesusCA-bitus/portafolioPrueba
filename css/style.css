@@ -1,0 +1,279 @@
+/* --- Variables y Estilos Globales --- */
+:root {
+    --color-primario: #007BFF; /* Azul */
+    --color-secundario: #343A40; /* Gris oscuro */
+    --color-fondo: #f8f9fa; /* Gris claro */
+    --color-texto: #333;
+    --fuente-principal: 'Arial', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+/* --- Encabezado y Navegación --- */
+header {
+    background-color: var(--color-secundario);
+    color: white;
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--color-primario);
+}
+
+/* --- Secciones Principales --- */
+main {
+    padding-top: 60px; /* Ajuste para el header fijo */
+}
+
+section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--color-secundario);
+    position: relative;
+    display: inline-block;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background-color: var(--color-primario);
+    margin: 0.5rem auto 0;
+}
+
+/* --- Sección Inicio --- */
+#inicio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--color-secundario);
+    color: white;
+    text-align: center;
+}
+
+.inicio-contenido h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.maquina-escribir {
+    font-size: 1.8rem;
+    color: var(--color-primario);
+    overflow: hidden;
+    border-right: .15em solid var(--color-primario);
+    white-space: nowrap;
+    margin: 0 auto;
+    letter-spacing: .15em;
+    animation: typing 3.5s steps(30, end), blink-caret .75s step-end infinite;
+}
+
+/* Animación de máquina de escribir */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: var(--color-primario); }
+}
+
+
+/* --- Sección Sobre Mí --- */
+.sobre-mi-contenido {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    text-align: left;
+}
+
+.foto-perfil {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid var(--color-primario);
+}
+
+.sobre-mi-contenido p {
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* --- Sección Habilidades --- */
+.habilidades-iconos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.icono-habilidad {
+    text-align: center;
+}
+
+.icono-habilidad i {
+    font-size: 4rem;
+    color: var(--color-primario);
+    transition: transform 0.3s;
+}
+
+.icono-habilidad i:hover {
+    transform: scale(1.2);
+}
+
+.icono-habilidad p {
+    margin-top: 0.5rem;
+    font-weight: bold;
+}
+
+/* --- Sección Proyectos --- */
+.proyectos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.tarjeta-proyecto {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+}
+
+.tarjeta-proyecto:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.tarjeta-proyecto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.tarjeta-proyecto h3, .tarjeta-proyecto p {
+    padding: 0 1rem;
+}
+
+.btn-proyecto {
+    display: inline-block;
+    background-color: var(--color-primario);
+    color: white;
+    padding: 0.5rem 1rem;
+    margin: 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.btn-proyecto:hover {
+    background-color: #0056b3;
+}
+
+/* --- Sección Contacto --- */
+.enlaces-contacto {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.enlaces-contacto a {
+    color: var(--color-secundario);
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.enlaces-contacto a:hover {
+    color: var(--color-primario);
+}
+
+.enlaces-contacto i {
+    margin-right: 0.5rem;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--color-secundario);
+    color: white;
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+/* --- Media Queries para Responsividad --- */
+@media (max-width: 768px) {
+    nav ul {
+        display: none; /* Opcional: Implementar un menú hamburguesa */
+    }
+
+    .inicio-contenido h1 {
+        font-size: 2.5rem;
+    }
+
+    .maquina-escribir {
+        font-size: 1.2rem;
+    }
+
+    .sobre-mi-contenido {
+        flex-direction: column;
+        text-align: center;
+    }
+}
